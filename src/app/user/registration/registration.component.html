@@ -1,0 +1,120 @@
+<div class="mb-4 h1 text-success text-center">
+  Sign Up
+</div>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <input placeholder="Full Name" formControlName="fullName" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('fullName')">
+      FullName is required.
+    </div>
+  </div>
+  <div class="mb-3">
+    <input placeholder="Email" formControlName="email" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('email')">
+      <div *ngIf="registerForm.controls.email.hasError('required')">
+        Email is required.
+      </div>
+      <div *ngIf="registerForm.controls.email.hasError('email') ">
+        Please enter a valid Email.
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input placeholder="Gender" formControlName="gender" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('gender')">
+      <div class="error-feedback" *ngIf="hasDisplayableError('gender')">
+        <ng-container [ngSwitch]="registerForm.controls.gender.errors | firstkey">
+          <div *ngSwitchCase="'required'">
+            Gender is required.
+          </div>
+          <div *ngSwitchCase="'pattern'">
+            Allow only letter characters.
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input placeholder="Age" formControlName="age" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('age')">
+      <ng-container [ngSwitch]="registerForm.controls.age.errors | firstkey">
+        <div *ngSwitchCase="'required'">
+          Age is required.
+        </div>
+        <div *ngSwitchCase="'pattern'">
+          Allow Only digits(0-9).
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input placeholder="Role" formControlName="role" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('role')">
+      <ng-container [ngSwitch]="registerForm.controls.role.errors | firstkey">
+        <div *ngSwitchCase="'required'">
+          Please enter your Role(Admin/Teacher/Student).
+        </div>
+        <div *ngSwitchCase="'pattern'">
+          Role specifications (Admin or Admin1 or Admin 1)
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div class="mb-3">
+    <input placeholder="LibraryId" formControlName="libraryId" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('libraryId')">
+      <ng-container [ngSwitch]="registerForm.controls.libraryId.errors | firstkey">
+        <div *ngSwitchCase="''">
+
+        </div>
+        <div *ngSwitchCase="'pattern'">
+          LibraryId takes only numbers.
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div class="mb-3">
+    <input placeholder="Password" formControlName="password" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('password')">
+      <ng-container [ngSwitch]="registerForm.controls.password.errors | firstkey">
+        <div *ngSwitchCase="'required'">
+          Please enter a password.
+        </div>
+        <div *ngSwitchCase="'minlength'">
+          At least 6 char length.
+        </div>
+        <div *ngSwitchCase="'pattern'">
+          Lowercase and Uppercase & special character(s).
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div class="mb-3">
+    <input placeholder="Confirm Password" formControlName="confirmPassword" class="form-control bg-body-secondary">
+    <div class="error-feedback"
+      *ngIf="hasDisplayableError('confirmPassword') && registerForm.controls.confirmPassword.hasError('passwordMismatch')">
+      Passwords do not matched.
+    </div>
+  </div>
+  <div class="mt-5">
+    <button title="Submit" type="submit" class="btn btn-success w-100 rounded-3">
+      Register
+    </button>
+  </div>
+</form>
+
+
+
+
+
+<!-- <div class="input-container">
+    <span class="red-dot"
+      [ngClass]="{ 'is-invalid': registerForm.controls.fullName.invalid && registerForm.controls.fullName.touched}">
+    </span>
+    <div class="mb-3">
+      <input placeholder="Full Name" formControlName="fullName" class="form-control bg-body-secondary">
+    </div>
+  </div> -->

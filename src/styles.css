@@ -1,0 +1,32 @@
+/* You can add global styles to this file, and also import other style files */
+
+body {
+    font-family: "Inter", sans-serif;
+}
+
+.error-feedback {
+    font-size: 0.9rem;
+    color: crimson;
+    margin: 0.3rem !important;
+    margin-top: 0.1rem !important;
+}
+
+.red-dot {
+  width: 5px; /* Adjust size as needed */
+  height: 5px; /* Adjust size as needed */
+  background-color: red;
+  border-radius: 50%; /* Makes it a circle */
+  display: none; /* Aligns with text if needed */ /* Hidden by default */
+}
+
+.input-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* Adds space between the dot and the input */
+}
+
+
+.red-dot.is-invalid {
+  display: inline-flex; /* Visible when the 'is-invalid' class is added */
+}
