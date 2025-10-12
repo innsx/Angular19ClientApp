@@ -1,5 +1,14 @@
-<div class="mb-4 h1 text-success text-center">
-  Sign Up
+<div class="mb-4 ">
+  <h2 class="text-success text-center">
+    Sign Up
+  </h2>
+  <div>
+    Already have an account?
+    <a routerLink="/signin" routerLinkActive="active" class="text-decoration-none fw-medium text-success d-inlin-block">
+      Sign In
+    </a>
+  </div>
+
 </div>
 <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
   <div class="mb-3">

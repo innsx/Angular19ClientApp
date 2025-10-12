@@ -1,0 +1,39 @@
+<div class="mb-4 ">
+  <h2 class="text-success text-center">
+    Sign In
+  </h2>
+  <div>
+    Don't have an account?
+    <a routerLink="/signup" class="text-decoration-none fw-medium text-success d-inline-block">
+      Sign Up
+    </a>
+  </div>
+</div>
+<form action="" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <input placeholder="Email" formControlName="email" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('email')">
+      <div *ngIf="loginForm.controls.email.hasError('required')">
+        Email is required.
+      </div>
+      <div *ngIf="loginForm.controls.email.hasError('email') ">
+        Please enter a valid Email.
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input placeholder="Password" formControlName="password" class="form-control bg-body-secondary">
+    <div class="error-feedback" *ngIf="hasDisplayableError('password')">
+      <div *ngIf="loginForm.controls.password.hasError('required') && loginForm.controls.password.hasError('required')">
+        Password is required.
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <button title="Submit" type="submit" class="btn btn-success w-100 rounded-3">
+      Login
+    </button>
+  </div>
+</form>

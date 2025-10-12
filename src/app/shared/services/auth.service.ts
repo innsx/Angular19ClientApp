@@ -12,4 +12,8 @@ export class AuthService {
   createUser(formData: any) {
     return this.httpClient.post(this.baseUrl + '/Account/SignUp', formData);
   }
+
+  signinUser(formData: any) {
+    return this.httpClient.post(this.baseUrl + '/Account/SignIn', formData);
+  }
 }
