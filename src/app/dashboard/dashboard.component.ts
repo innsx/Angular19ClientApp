@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { UserService } from './../shared/services/user.service';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../shared/services/auth.service';
 
@@ -8,8 +9,23 @@ import { AuthService } from '../shared/services/auth.service';
   templateUrl: './dashboard.component.html',
   styles: ``,
 })
-export class DashboardComponent {
-  constructor(private router: Router, private authService: AuthService) {}
+export class DashboardComponent implements OnInit {
+  fullName: string = '';
+
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private userService: UserService
+  ) {}
+
+  ngOnInit(): void {
+    this.userService.getUserProfile().subscribe({
+      next: (response: any) => {
+        this.fullName = response.fullName;
+      },
+      error: (err: any) => {},
+    });
+  }
 
   onLogOut() {
     this.authService.deleteToken();
