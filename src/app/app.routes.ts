@@ -6,6 +6,7 @@ import { LoginComponent } from './user/login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 
 export const routes: Routes = [
+  //Default Route
   { path: '', redirectTo: '/signin', pathMatch: 'full' },
   {
     path: '',

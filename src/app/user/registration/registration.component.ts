@@ -57,7 +57,7 @@ export class RegistrationComponent {
         '',
         [Validators.required, Validators.pattern(/(^[a-zA-Z0-9 ]+$)/)],
       ],
-      libraryId: ['', Validators.pattern(/(^[0-9]+$)/)],
+      libraryId: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
       password: [
         '',
         [
@@ -74,8 +74,13 @@ export class RegistrationComponent {
   onSubmit() {
     this.isSubmitted = true;
 
+    // const libraryId = this.registerForm.get('libraryId')?.value;
+    // if (!libraryId) {
+    //   this.registerForm.controls.libraryId.setValue('0');
+    // }
+
     if (this.registerForm.valid) {
-      this.authService.createUser(this.registerForm.value).subscribe({
+      this.authService.registerUser(this.registerForm.value).subscribe({
         next: (response: any) => {
           if (response.succeeded) {
             this.registerForm.reset();
@@ -89,19 +94,17 @@ export class RegistrationComponent {
           }
         },
         error: (err: any) => {
-          if (err.error) {
-            this.toastr.error(err.error, 'Registration Failed.');
-
-            // err.error.get((x: any) => {
-            //   switch (x.code) {
-            //     case 'DuplicateUserName':
+          if (err.error.errors) {
+            this.toastr.error(err.error.errors, 'Registration Failed.');
+            //if the return response was in an Array of responses
+            // err.error.errors.get((x: any) => {
+            //   switch (x) {
+            //     case x[0]:
+            //       this.toastr.error(x[0], 'Registration Failed.');
             //       break;
 
-            //     case 'DuplicateEmail':
-            //       this.toastr.error(
-            //         'Email is already taken.',
-            //         'Registration Failed.'
-            //       );
+            //     case x[1]:
+            //       this.toastr.error(x[1], 'Registration Failed.');
             //       break;
 
             //     default:
@@ -126,3 +129,8 @@ export class RegistrationComponent {
     );
   }
 }
+
+// if (err.error) {
+//             //the return response was a responses
+//             this.toastr.error(err.error, 'Registration Failed.');
+//           } else

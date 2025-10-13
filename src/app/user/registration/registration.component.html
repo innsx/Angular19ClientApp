@@ -32,16 +32,14 @@
   <div class="mb-3">
     <input placeholder="Gender" formControlName="gender" class="form-control bg-body-secondary">
     <div class="error-feedback" *ngIf="hasDisplayableError('gender')">
-      <div class="error-feedback" *ngIf="hasDisplayableError('gender')">
-        <ng-container [ngSwitch]="registerForm.controls.gender.errors | firstkey">
-          <div *ngSwitchCase="'required'">
-            Gender is required.
-          </div>
-          <div *ngSwitchCase="'pattern'">
-            Allow only letter characters.
-          </div>
-        </ng-container>
-      </div>
+      <ng-container [ngSwitch]="registerForm.controls.gender.errors | firstkey">
+        <div *ngSwitchCase="'required'">
+          Gender is required.
+        </div>
+        <div *ngSwitchCase="'pattern'">
+          Allow only letter characters.
+        </div>
+      </ng-container>
     </div>
   </div>
 
@@ -76,11 +74,11 @@
     <input placeholder="LibraryId" formControlName="libraryId" class="form-control bg-body-secondary">
     <div class="error-feedback" *ngIf="hasDisplayableError('libraryId')">
       <ng-container [ngSwitch]="registerForm.controls.libraryId.errors | firstkey">
-        <div *ngSwitchCase="''">
-
+        <div *ngSwitchCase="'required'">
+          Required... if no LibraryId, enter a 0.
         </div>
         <div *ngSwitchCase="'pattern'">
-          LibraryId takes only numbers.
+          LibraryId must be in numbers.
         </div>
       </ng-container>
     </div>

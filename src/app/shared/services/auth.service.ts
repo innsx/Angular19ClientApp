@@ -9,7 +9,7 @@ export class AuthService {
 
   baseUrl = 'http://localhost:5200/api';
 
-  createUser(formData: any) {
+  registerUser(formData: any) {
     return this.httpClient.post(this.baseUrl + '/Account/SignUp', formData);
   }
 

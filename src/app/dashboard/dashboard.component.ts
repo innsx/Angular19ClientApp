@@ -11,7 +11,7 @@ export class DashboardComponent {
   constructor(private router: Router) {}
 
   onLogOut() {
-    localStorage.removeItem('token');
+    localStorage.removeItem('Token');
     this.router.navigateByUrl('/signin');
   }
 }

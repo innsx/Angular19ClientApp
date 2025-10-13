@@ -19,8 +19,12 @@ import { ToastrService } from 'ngx-toastr';
   styles: ``,
 })
 export class LoginComponent {
+  //in Angular 14+ can inject an instance of an object using inject( )
+  //can still inject an instance of an object using the constructor( )
   private formBuilder = inject(FormBuilder);
+
   private isSubmitted: boolean = false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -47,8 +51,8 @@ export class LoginComponent {
     if (this.loginForm.valid) {
       this.authService.signinUser(this.loginForm.value).subscribe({
         next: (response: any) => {
-          //jwtInSerializedFormat came from the Net Web api generated token given 'name';
-          localStorage.setItem('token', response.jwtInSerializedFormat);
+          //'jwtToken' came from Net Web api generated token given 'name';
+          localStorage.setItem('Token', response.jwtToken);
           this.router.navigateByUrl('/dashboard');
         },
         error: (err: any) => {
