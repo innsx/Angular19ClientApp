@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -18,7 +18,7 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './login.component.html',
   styles: ``,
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   //in Angular 14+ can inject an instance of an object using inject( )
   //can still inject an instance of an object using the constructor( )
   private formBuilder = inject(FormBuilder);
@@ -30,6 +30,12 @@ export class LoginComponent {
     private router: Router,
     private toastr: ToastrService
   ) {}
+
+  ngOnInit(): void {
+    if (this.authService.isLoggedIn()) {
+      this.router.navigateByUrl('/dashboard');
+    }
+  }
 
   loginForm = this.formBuilder.group({
     email: ['', [Validators.required, Validators.email]],
@@ -52,7 +58,7 @@ export class LoginComponent {
       this.authService.signinUser(this.loginForm.value).subscribe({
         next: (response: any) => {
           //'jwtToken' came from Net Web api generated token given 'name';
-          localStorage.setItem('Token', response.jwtToken);
+          this.authService.saveToken(response.jwtToken);
           this.router.navigateByUrl('/dashboard');
         },
         error: (err: any) => {

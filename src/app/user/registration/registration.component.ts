@@ -1,6 +1,6 @@
 import { FirstkeyPipe } from './../../shared/pipes/firstkey.pipe';
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -11,7 +11,7 @@ import {
 } from '@angular/forms';
 import { AuthService } from '../../shared/services/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-registration',
@@ -20,15 +20,21 @@ import { RouterLink } from '@angular/router';
   templateUrl: './registration.component.html',
   styles: ``,
 })
-export class RegistrationComponent {
+export class RegistrationComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
+  isSubmitted: boolean = false;
 
   constructor(
     private authService: AuthService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private router: Router
   ) {}
 
-  isSubmitted: boolean = false;
+  ngOnInit(): void {
+    if (this.authService.isLoggedIn()) {
+      this.router.navigateByUrl('/dashboard');
+    }
+  }
 
   passwordMatchValidator: ValidatorFn = (control: AbstractControl): null => {
     const password = control.get('password');
