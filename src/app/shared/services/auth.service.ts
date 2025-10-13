@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TOKEN_KEY } from '../constants';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -8,22 +9,30 @@ import { TOKEN_KEY } from '../constants';
 export class AuthService {
   constructor(private httpClient: HttpClient) {}
 
-  baseUrl = 'http://localhost:5200/api';
-
   registerUser(formData: any) {
-    return this.httpClient.post(this.baseUrl + '/Account/SignUp', formData);
+    return this.httpClient.post(
+      environment.apiBaseUrl + '/Account/SignUp',
+      formData
+    );
   }
 
   signinUser(formData: any) {
-    return this.httpClient.post(this.baseUrl + '/Account/SignIn', formData);
+    return this.httpClient.post(
+      environment.apiBaseUrl + '/Account/SignIn',
+      formData
+    );
   }
 
   saveToken(token: string) {
     localStorage.setItem(TOKEN_KEY, token);
   }
 
+  getToken() {
+    return localStorage.getItem(TOKEN_KEY);
+  }
+
   isLoggedIn() {
-    return localStorage.getItem(TOKEN_KEY) != null ? true : false;
+    return this.getToken() != null ? true : false;
   }
 
   deleteToken() {
