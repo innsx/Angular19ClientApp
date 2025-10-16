@@ -86,7 +86,7 @@ export class RegistrationComponent implements OnInit {
     // }
 
     if (this.registerForm.valid) {
-      this.authService.registerUser(this.registerForm.value).subscribe({
+      this.authService.signupUser(this.registerForm.value).subscribe({
         next: (response: any) => {
           if (response.succeeded) {
             this.registerForm.reset();

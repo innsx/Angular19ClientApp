@@ -11,6 +11,34 @@ body {
     margin-top: 0.1rem !important;
 }
 
+
+#main{
+  margin-left: 240px;
+}
+
+#sidebar{
+  width:240px;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+
+#sidebar li.nav-item a {
+  color: #597893;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.7rem 1rem;
+}
+
+#sidebar li.nav-item:hover{
+  background-color: #007fff17;
+  border-radius: 0.5rem;
+}
+
+
+.boldText{
+  font-size: large;
+}
 .red-dot {
   width: 5px; /* Adjust size as needed */
   height: 5px; /* Adjust size as needed */

@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 export class AuthService {
   constructor(private httpClient: HttpClient) {}
 
-  registerUser(formData: any) {
+  signupUser(formData: any) {
     return this.httpClient.post(
       environment.apiBaseUrl + '/Account/SignUp',
       formData
@@ -37,5 +37,11 @@ export class AuthService {
 
   deleteToken() {
     localStorage.removeItem(TOKEN_KEY);
+  }
+
+  getClaims() {
+    //get the TOKEN, SPLITS token and TAKE ONLY the encoded Payload &
+    //convert the encoded Payload into a JSON format
+    return JSON.parse(window.atob(this.getToken()!.split('.')[1]));
   }
 }
