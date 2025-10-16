@@ -7,6 +7,17 @@ export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
   if (authService.isLoggedIn()) {
+    const cliamReq = route.data['cliamReq'] as Function;
+
+    if (cliamReq) {
+      const claims = authService.getClaims();
+
+      if (!cliamReq(claims)) {
+        router.navigateByUrl('/forbidden');
+        return false;
+      }
+      return true;
+    }
     return true;
   } else {
     router.navigateByUrl('/signin');

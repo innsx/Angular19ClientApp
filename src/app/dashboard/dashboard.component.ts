@@ -2,15 +2,19 @@ import { UserService } from './../shared/services/user.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../shared/services/auth.service';
+import { HideIfClaimsNotMetDirective } from '../directives/hide-if-claims-not-met.directive';
+import { claimReq } from '../shared/utils/claimReq-utils';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [HideIfClaimsNotMetDirective],
   templateUrl: './dashboard.component.html',
   styles: ``,
 })
 export class DashboardComponent implements OnInit {
   fullName: string = '';
+
+  claimReq = claimReq;
 
   constructor(
     private router: Router,
@@ -25,10 +29,5 @@ export class DashboardComponent implements OnInit {
       },
       error: (err: any) => {},
     });
-  }
-
-  onLogOut() {
-    this.authService.deleteToken();
-    this.router.navigateByUrl('/signin');
   }
 }
