@@ -16,8 +16,7 @@ import { claimReq } from './shared/utils/claimReq-utils';
 import { StudentsComponent } from './AuthorizeDemo/students/students.component';
 
 export const routes: Routes = [
-  //Default Route
-  { path: '', redirectTo: '/signin', pathMatch: 'full' },
+  { path: '', redirectTo: '/signin', pathMatch: 'full' }, //Default Route
   {
     path: '',
     component: UserComponent,
@@ -74,9 +73,10 @@ export const routes: Routes = [
       },
     ],
   },
+  { path: '**', redirectTo: '/signin' }, //wildcard
 ];
 
-//before
+//old code snippets
 // {
 //   path: '',
 //   component: MainLayoutComponent,

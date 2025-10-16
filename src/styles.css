@@ -35,10 +35,6 @@ body {
   border-radius: 0.5rem;
 }
 
-
-.boldText{
-  font-size: large;
-}
 .red-dot {
   width: 5px; /* Adjust size as needed */
   height: 5px; /* Adjust size as needed */
